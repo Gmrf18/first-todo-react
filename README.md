@@ -1,68 +1,50 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# Astro · Patrones de React, Angular y Vue
 
-## Available Scripts
+Scaffold en [Astro](https://astro.build) que muestra los tres patrones más
+usados de los frameworks de UI modernos — **props**, **manejo de estado** y
+**estructura de archivos** — comparando React, Angular y Vue lado a lado.
 
-In the project directory, you can run:
+La **capa visual funcional** es un tablero tipo Trello hecho con **React** e
+hidratado como _island_ de Astro. El código de **Angular** y **Vue** se muestra
+como referencia en bloques de código (no se renderiza, porque Astro no tiene
+renderer oficial para Angular).
 
-### `npm start`
+## Scripts
 
-Runs the app in the development mode.<br>
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+```bash
+npm install      # instalar dependencias
+npm run dev      # servidor de desarrollo en http://localhost:4321
+npm run build    # build de producción a dist/
+npm run preview  # previsualizar el build
+npm run check    # type-check de Astro + TS
+```
 
-The page will reload if you make edits.<br>
-You will also see any lint errors in the console.
+## Estructura
 
-### `npm test`
+```
+src/
+├── pages/                 # Rutas de Astro: index.astro + patterns/{props,state,structure}.astro
+├── layouts/               # BaseLayout.astro (shell y navegación)
+├── components/
+│   ├── board/             # Island React (la app visual): Board, Column, Card, AddCardForm
+│   └── FrameworkCompare.astro   # Muestra el mismo patrón en los 3 frameworks
+├── store/                 # boardStore.tsx — estado con Context + useReducer
+├── types/                 # board.ts — contratos del dominio
+├── data/                  # initialBoard.ts — estado inicial
+└── snippets/              # Código de referencia React/Angular/Vue (importado con ?raw)
+```
 
-Launches the test runner in the interactive watch mode.<br>
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Qué demuestra cada parte
 
-### `npm run build`
+| Patrón | Dónde verlo funcionando | Comparación de código |
+| --- | --- | --- |
+| Props | `components/board/Column.tsx`, `Card.tsx` | `/patterns/props` |
+| Manejo de estado | `store/boardStore.tsx` | `/patterns/state` |
+| Estructura | este árbol | `/patterns/structure` |
 
-Builds the app for production to the `build` folder.<br>
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Por qué solo React se renderiza
 
-The build is minified and the filenames include the hashes.<br>
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (Webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
-
-### Analyzing the Bundle Size
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
-
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `npm run build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+Astro tiene integraciones oficiales (renderers) para React, Vue, Svelte, Solid y
+Preact, pero **no para Angular**. Para mantener una sola capa visual coherente,
+el scaffold renderiza React y presenta Angular y Vue como código de referencia
+idiomático y equivalente.

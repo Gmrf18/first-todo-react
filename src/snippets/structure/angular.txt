@@ -1,0 +1,16 @@
+Angular (estructura guiada por el CLI y los "feature modules")
+
+src/app/
+├── board/                      # Feature
+│   ├── board.component.ts       # Contenedor (smart)
+│   ├── column/
+│   │   └── column.component.ts
+│   └── card/
+│       └── card.component.ts    # Presentacional (@Input/@Output)
+├── core/                       # Servicios singleton (estado, API)
+│   └── board.service.ts
+├── shared/                     # Componentes/pipes/directivas reutilizables
+└── app.component.ts            # Raiz
+
+Convencion oficial: kebab-case con sufijo de rol en el nombre del archivo
+(card.component.ts, board.service.ts, auth.guard.ts).

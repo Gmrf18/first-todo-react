@@ -1,0 +1,56 @@
+---
+import { Code } from 'astro:components';
+
+interface Snippet {
+  code: string;
+  lang: 'tsx' | 'ts' | 'vue' | 'text';
+}
+
+interface Props {
+  react: Snippet;
+  angular: Snippet;
+  vue: Snippet;
+}
+
+const { react, angular, vue } = Astro.props;
+
+const panels = [
+  { key: 'react', name: 'React', tag: 'live', ...react },
+  { key: 'angular', name: 'Angular', tag: 'ref', ...angular },
+  { key: 'vue', name: 'Vue 3', tag: 'ref', ...vue },
+];
+---
+
+<div class="compare">
+  {
+    panels.map((panel) => (
+      <article class="compare-panel">
+        <header>
+          <h3>{panel.name}</h3>
+          <span class:list={['badge', panel.tag === 'live' ? 'live' : 'ref']}>
+            {panel.tag === 'live' ? 'visual (island)' : 'referencia'}
+          </span>
+        </header>
+        <Code code={panel.code} lang={panel.lang} theme="github-dark" />
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  .compare {
+    display: grid;
+    gap: 1.25rem;
+    margin: 1.5rem 0;
+  }
+  .compare-panel header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .compare-panel h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+</style>

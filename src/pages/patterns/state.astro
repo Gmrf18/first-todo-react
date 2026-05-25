@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FrameworkCompare from '../../components/FrameworkCompare.astro';
+
+import reactCode from '../../snippets/state/boardStore.react.tsx?raw';
+import angularCode from '../../snippets/state/board.service.ts?raw';
+import vueCode from '../../snippets/state/board.store.ts?raw';
+---
+
+<BaseLayout title="Manejo de estado · Patrones de frameworks">
+  <h1>Manejo de estado compartido</h1>
+  <p class="lead">
+    Para estado global que varios componentes leen y modifican, cada ecosistema
+    tiene su patrón idiomático. El mismo store de tarjetas (<code>add</code> /
+    <code>remove</code> / contador derivado) escrito en cada uno.
+  </p>
+
+  <FrameworkCompare
+    react={{ code: reactCode, lang: 'tsx' }}
+    angular={{ code: angularCode, lang: 'ts' }}
+    vue={{ code: vueCode, lang: 'ts' }}
+  />
+
+  <h2>Equivalencias</h2>
+  <table>
+    <thead>
+      <tr><th>Concepto</th><th>React</th><th>Angular</th><th>Vue 3</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Contenedor de estado</td>
+        <td>Context + <code>useReducer</code></td>
+        <td>Servicio <code>@Injectable</code> + signals</td>
+        <td>Store de Pinia</td>
+      </tr>
+      <tr>
+        <td>Valor derivado</td>
+        <td><code>useMemo</code> / selector</td>
+        <td><code>computed()</code></td>
+        <td><code>getters</code></td>
+      </tr>
+      <tr>
+        <td>Mutación</td>
+        <td><code>dispatch(action)</code></td>
+        <td>métodos del servicio</td>
+        <td><code>actions</code></td>
+      </tr>
+      <tr>
+        <td>Consumir</td>
+        <td>hook <code>useBoard()</code></td>
+        <td><code>inject(BoardService)</code></td>
+        <td><code>useBoardStore()</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="lead" style="margin-top:1.5rem">
+    El <a href="/">tablero de la portada</a> usa exactamente el patrón de la
+    columna React: mira <code>src/store/boardStore.tsx</code> en el repo.
+  </p>
+
+  <style>
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; font-size: 0.9rem; }
+    th, td { border: 1px solid #e2e6f0; padding: 0.5rem 0.65rem; text-align: left; }
+    th { background: #f1f3f9; }
+  </style>
+</BaseLayout>

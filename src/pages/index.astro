@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Board from '../components/board/Board.tsx';
+---
+
+<BaseLayout title="Tablero tipo Trello · Patrones de frameworks">
+  <h1>Tablero tipo Trello <span class="badge live">React island</span></h1>
+  <p class="lead">
+    Esta es la capa visual del scaffold: una app tipo Trello hecha con React e
+    hidratada como <strong>island</strong> de Astro. Demuestra los tres patrones
+    centrales en una sola pantalla — <strong>props</strong> (Card y Column
+    reciben datos del padre), <strong>manejo de estado</strong> (Context +
+    useReducer) y <strong>estructura de archivos</strong> por
+    responsabilidades. Agrega, mueve y elimina tarjetas para verlo.
+  </p>
+
+  <Board client:load />
+
+  <section style="margin-top:2.5rem">
+    <h2>Cómo está construido</h2>
+    <ul>
+      <li>
+        <strong>Props:</strong> <code>Board → Column → Card</code> pasan datos
+        hacia abajo; los eventos suben vía <code>dispatch</code>.
+      </li>
+      <li>
+        <strong>Estado:</strong> un único <code>useReducer</code> dentro de un
+        <code>BoardProvider</code> (Context) es la fuente de verdad.
+      </li>
+      <li>
+        <strong>Estructura:</strong> <code>components/board/</code>,
+        <code>store/</code>, <code>types/</code> y <code>data/</code> separan
+        vista, estado, contratos y datos iniciales.
+      </li>
+    </ul>
+    <p class="lead">
+      Las páginas <a href="/patterns/props">Props</a>,
+      <a href="/patterns/state">Manejo de estado</a> y
+      <a href="/patterns/structure">Estructura</a> muestran el mismo patrón
+      escrito en React, Angular y Vue, lado a lado.
+    </p>
+  </section>
+</BaseLayout>

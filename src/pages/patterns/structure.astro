@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FrameworkCompare from '../../components/FrameworkCompare.astro';
+
+import reactTree from '../../snippets/structure/react.txt?raw';
+import angularTree from '../../snippets/structure/angular.txt?raw';
+import vueTree from '../../snippets/structure/vue.txt?raw';
+---
+
+<BaseLayout title="Estructura de archivos · Patrones de frameworks">
+  <h1>Estructura de archivos</h1>
+  <p class="lead">
+    Las tres comparten una idea: separar <strong>componentes</strong>,
+    <strong>estado</strong>, <strong>tipos</strong> y <strong>datos</strong>. Lo
+    que cambia es la convención de nombres y cómo se agrupan las features.
+  </p>
+
+  <FrameworkCompare
+    react={{ code: reactTree, lang: 'text' }}
+    angular={{ code: angularTree, lang: 'text' }}
+    vue={{ code: vueTree, lang: 'text' }}
+  />
+
+  <h2>Estructura real de este scaffold (Astro + React)</h2>
+  <p class="lead">
+    Astro suma su propia capa: <code>pages/</code> (rutas basadas en archivos) y
+    <code>layouts/</code>. Las islands de React viven en
+    <code>components/board/</code>.
+  </p>
+  <pre class="tree">src/
+├── pages/                 # Rutas (Astro): index + patterns/*
+├── layouts/               # BaseLayout.astro (shell comun)
+├── components/
+│   ├── board/             # Island React: Board, Column, Card, AddCardForm
+│   └── FrameworkCompare.astro
+├── store/                 # boardStore.tsx (Context + useReducer)
+├── types/                 # board.ts
+├── data/                  # initialBoard.ts
+└── snippets/              # Codigo de referencia React/Angular/Vue (?raw)
+</pre>
+
+  <style>
+    pre.tree {
+      background: #1f2a44;
+      color: #d7def0;
+      padding: 1rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      overflow-x: auto;
+    }
+  </style>
+</BaseLayout>

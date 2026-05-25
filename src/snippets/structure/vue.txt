@@ -1,0 +1,20 @@
+Vue 3 (estructura tipica de proyecto Vite + Pinia)
+
+src/
+├── components/        # Componentes .vue reutilizables
+│   └── board/
+│       ├── BoardView.vue
+│       ├── ColumnView.vue
+│       └── CardView.vue
+├── stores/            # Stores de Pinia (estado global)
+│   └── board.ts
+├── composables/       # Logica reutilizable (use*)
+│   └── useBoard.ts
+├── views/             # Componentes de pagina (ruta)
+│   └── HomeView.vue
+├── router/            # Configuracion de vue-router
+│   └── index.ts
+└── App.vue            # Raiz
+
+Convencion: PascalCase para componentes (CardView.vue),
+camelCase con prefijo "use" para composables (useBoard.ts).

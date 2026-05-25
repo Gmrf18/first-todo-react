@@ -1,0 +1,104 @@
+.board {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  overflow-x: auto;
+  padding: 0.5rem 0;
+}
+
+.column {
+  background: #f1f3f9;
+  border: 1px solid #e2e6f0;
+  border-radius: 12px;
+  padding: 0.75rem;
+  min-width: 240px;
+  flex: 1 1 240px;
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.column-header h2 {
+  font-size: 0.95rem;
+  margin: 0;
+  color: #1f2a44;
+}
+
+.count {
+  background: #d7def0;
+  color: #41507a;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.5rem;
+}
+
+.card-list {
+  list-style: none;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 8px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e6e9f2;
+  border-radius: 8px;
+  padding: 0.55rem 0.65rem;
+  box-shadow: 0 1px 2px rgba(20, 30, 60, 0.06);
+}
+
+.card-title {
+  display: block;
+  font-size: 0.9rem;
+  color: #243049;
+  margin-bottom: 0.4rem;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.card-actions button,
+.add-card button {
+  border: 1px solid #cfd6e8;
+  background: #eef1f8;
+  color: #3a456b;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  padding: 0.18rem 0.45rem;
+  cursor: pointer;
+}
+
+.card-actions button:hover,
+.add-card button:hover {
+  background: #e2e7f5;
+}
+
+.card-actions .danger {
+  margin-left: auto;
+  color: #b4232a;
+  border-color: #f0c9cb;
+  background: #fdeced;
+}
+
+.add-card {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.add-card input {
+  flex: 1;
+  border: 1px solid #cfd6e8;
+  border-radius: 6px;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.85rem;
+}

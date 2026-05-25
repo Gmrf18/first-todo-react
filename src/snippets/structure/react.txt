@@ -1,0 +1,21 @@
+React (organizado por features + carpetas tecnicas)
+
+src/
+├── components/        # Componentes reutilizables (presentacionales)
+│   └── board/
+│       ├── Board.tsx
+│       ├── Column.tsx
+│       ├── Card.tsx
+│       └── AddCardForm.tsx
+├── store/             # Estado global (Context + useReducer / Redux / Zustand)
+│   └── boardStore.tsx
+├── hooks/             # Hooks personalizados reutilizables
+│   └── useBoard.ts
+├── types/             # Tipos e interfaces TypeScript
+│   └── board.ts
+├── data/              # Datos iniciales / mocks
+│   └── initialBoard.ts
+└── App.tsx            # Composicion raiz
+
+Convencion: PascalCase para componentes (Card.tsx),
+camelCase para hooks y utilidades (useBoard.ts).

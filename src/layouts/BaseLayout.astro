@@ -1,0 +1,153 @@
+---
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+
+const navItems = [
+  { href: '/', label: 'Tablero (React)' },
+  { href: '/patterns/props', label: 'Props' },
+  { href: '/patterns/state', label: 'Manejo de estado' },
+  { href: '/patterns/structure', label: 'Estructura' },
+];
+
+const current = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="/" class="brand">Astro · Patrones de Frameworks</a>
+      <nav>
+        {
+          navItems.map((item) => (
+            <a
+              href={item.href}
+              class:list={['nav-link', { active: current === item.href }]}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        React, Angular y Vue comparados. La capa visual corre con React como
+        island de Astro; Angular y Vue se muestran como codigo de referencia.
+      </p>
+    </footer>
+
+    <style is:global>
+      :root {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        color: #1f2a44;
+        background: #fafbfe;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        line-height: 1.5;
+      }
+      .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding: 1rem 1.5rem;
+        background: #1f2a44;
+        color: #fff;
+      }
+      .brand {
+        font-weight: 700;
+        color: #fff;
+        text-decoration: none;
+      }
+      .site-header nav {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+      .nav-link {
+        color: #c7d0ea;
+        text-decoration: none;
+        font-size: 0.9rem;
+        padding: 0.25rem 0.6rem;
+        border-radius: 6px;
+      }
+      .nav-link:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+      }
+      .nav-link.active {
+        background: rgba(255, 255, 255, 0.18);
+        color: #fff;
+      }
+      main {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+      .lead {
+        color: #4a5573;
+        max-width: 70ch;
+      }
+      .site-footer {
+        max-width: 1000px;
+        margin: 2rem auto 3rem;
+        padding: 0 1.5rem;
+        color: #7a849e;
+        font-size: 0.85rem;
+      }
+      .frameworks-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.25rem;
+        margin-top: 1.5rem;
+      }
+      .fw-card h3 {
+        margin: 0 0 0.5rem;
+        font-size: 1rem;
+      }
+      .badge {
+        display: inline-block;
+        font-size: 0.72rem;
+        padding: 0.1rem 0.5rem;
+        border-radius: 999px;
+        margin-left: 0.4rem;
+        vertical-align: middle;
+      }
+      .badge.live {
+        background: #dcf5e4;
+        color: #1c7a43;
+      }
+      .badge.ref {
+        background: #fff0d6;
+        color: #8a5a00;
+      }
+      pre.astro-code {
+        padding: 1rem;
+        border-radius: 10px;
+        font-size: 0.82rem;
+        overflow-x: auto;
+      }
+    </style>
+  </body>
+</html>

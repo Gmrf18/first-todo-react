@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FrameworkCompare from '../../components/FrameworkCompare.astro';
+
+import reactCode from '../../snippets/props/Card.react.tsx?raw';
+import angularCode from '../../snippets/props/card.component.ts?raw';
+import vueCode from '../../snippets/props/Card.vue?raw';
+---
+
+<BaseLayout title="Props · Patrones de frameworks">
+  <h1>Props: pasar datos a un componente hijo</h1>
+  <p class="lead">
+    Las tres librerías resuelven lo mismo: el padre pasa datos al hijo y el hijo
+    notifica eventos hacia arriba. Cambia la sintaxis, no el concepto. Aquí un
+    componente <code>Card</code> que recibe un <code>title</code> y emite un
+    evento <code>remove</code>.
+  </p>
+
+  <FrameworkCompare
+    react={{ code: reactCode, lang: 'tsx' }}
+    angular={{ code: angularCode, lang: 'ts' }}
+    vue={{ code: vueCode, lang: 'vue' }}
+  />
+
+  <h2>Equivalencias</h2>
+  <table>
+    <thead>
+      <tr><th>Concepto</th><th>React</th><th>Angular</th><th>Vue 3</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Recibir dato</td>
+        <td>argumento de props</td>
+        <td><code>@Input()</code></td>
+        <td><code>defineProps</code></td>
+      </tr>
+      <tr>
+        <td>Emitir evento</td>
+        <td>prop callback (<code>onX</code>)</td>
+        <td><code>@Output() EventEmitter</code></td>
+        <td><code>defineEmits</code></td>
+      </tr>
+      <tr>
+        <td>Pasar desde el padre</td>
+        <td><code>&lt;Card title=... /&gt;</code></td>
+        <td><code>[title]="..."</code></td>
+        <td><code>:title="..."</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <style>
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; font-size: 0.9rem; }
+    th, td { border: 1px solid #e2e6f0; padding: 0.5rem 0.65rem; text-align: left; }
+    th { background: #f1f3f9; }
+  </style>
+</BaseLayout>
